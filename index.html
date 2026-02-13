@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  overflow:hidden;
+  background: linear-gradient(135deg, #ff4d6d, #ff99c8);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation: float 6s linear infinite;
+  opacity:0.8;
+}
+
+@keyframes float{
+  0%{
+    transform: translateY(100vh) scale(0.5);
+    opacity:1;
+  }
+  100%{
+    transform: translateY(-10vh) scale(1.2);
+    opacity:0;
+  }
+}
+
+/* Main Content */
+.container{
+  z-index:10;
+}
+
+h1{
+  font-size:2.5rem;
+  font-weight:bold;
+  text-shadow:2px 2px 8px rgba(0,0,0,0.3);
+  margin-bottom:30px;
+}
+
+.buttons{
+  position:relative;
+}
+
+button{
+  padding:12px 30px;
+  font-size:1.2rem;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+#yesBtn{
+  background:white;
+  color:#ff4d6d;
+  font-weight:bold;
+}
+
+#noBtn{
+  background:black;
+  color:white;
+  position:absolute;
+}
+
+/* Celebration Screen */
+#celebration{
+  display:none;
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#ff4d6d;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative; /* Important Fix */
+}
+/* ✨ Translucent White Layer */
+.celebration-box{
+  background: rgba(255,255,255,0.85);
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  position:relative;
+  z-index:5;
+}
+.celebration-box h2{
+  font-size:2.5rem;
+  font-weight:bold;
+  margin-bottom:20px;
+  color:#ff4d6d;
+}
+
+.gif{
+  width: 300px;
+  position:relative;
+  z-index:5; /* Keeps GIF above graffiti */
+}
+
+.graffiti{
+  position:absolute;
+  font-size:40px;
+  font-weight:bold;
+  opacity:0.6;
+  animation: graffitiAnim 3s ease infinite alternate;
+  z-index:1; /* Behind GIF */
+}
+
+@keyframes graffitiAnim{
+  0%{ transform: rotate(-20deg) scale(1);}
+  100%{ transform: rotate(20deg) scale(1.2);}
+}
+
+/* Responsive */
+@media(max-width:600px){
+  h1{
+    font-size:1.8rem;
+  }
+  button{
+    font-size:1rem;
+    padding:10px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Background Music -->
+<audio id="bgMusic" loop>
+  <source src="Time.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>WILL YOU BE MY VALENTINE?</h1>
+  <div class="buttons">
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+  </div>
+</div>
+
+<div id="celebration">
+  <div class="celebration-box">
+  <h2>I KNEW YOU LOVE ME ❤️</h2>
+  <img class="gif" src="dance.gif">
+  </div>
+</div>
+
+<script>
+
+/* Floating Hearts */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },6000);
+}
+setInterval(createHeart, 300);
+
+/* NO Button Escape */
+const noBtn = document.getElementById("noBtn");
+
+function moveNoButton(){
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+/* YES Button */
+const yesBtn = document.getElementById("yesBtn");
+const celebration = document.getElementById("celebration");
+const music = document.getElementById("bgMusic");
+
+yesBtn.addEventListener("click", ()=>{
+  celebration.style.display = "flex";
+  music.play();
+
+  for(let i=0;i<20;i++){
+    const graffiti = document.createElement("div");
+    graffiti.classList.add("graffiti");
+    graffiti.innerHTML = "LOVE ❤️";
+    graffiti.style.left = Math.random()*100+"%";
+    graffiti.style.top = Math.random()*100+"%";
+    celebration.appendChild(graffiti); /* FIXED */
+  }
+});
+
+</script>
+
+</body>
+</html>
+
+
